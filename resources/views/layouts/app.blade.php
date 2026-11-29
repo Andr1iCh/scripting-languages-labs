@@ -208,7 +208,7 @@
             <details>
                 <summary>Обліковий запис</summary>
                 <div class="site-submenu">
-                    <a href="{{ route('dashboard') }}">Особистий кабінет</a>
+                    <a href="{{ route('cabinet') }}">Особистий кабінет</a>
                     <a href="{{ route('profile.edit') }}">Мій профіль</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

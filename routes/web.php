@@ -10,6 +10,7 @@ use App\Http\Controllers\StatsController;
 //cases
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CabinetController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\UserController;
 //-------
@@ -114,6 +115,10 @@ Route::get('/stats/movies', [StatsController::class, 'movies'])
 Route::view('/dashboard', 'dashboard')
     ->middleware('auth')
     ->name('dashboard');
+
+Route::get('/cabinet', [CabinetController::class, 'index'])
+    ->middleware('auth')
+    ->name('cabinet');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
