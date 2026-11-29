@@ -17,14 +17,18 @@
         @endforelse
     </div>
 
-    @auth
+    @can('update', $blog)
         <p><a href="{{ route('blog.edit', $blog) }}">Редагувати</a></p>
         <p><a href="{{ route('blog.tags', $blog) }}">Редагувати мітки</a></p>
+    @endcan
+    @can('create', App\Models\Blog::class)
         <p><a href="{{ route('blog.create') }}">Додати запис</a></p>
+    @endcan
+    @can('delete', $blog)
         <form method="POST" action="{{ route('blog.destroy', $blog) }}">
             @csrf
             @method('DELETE')
             <button type="submit">Видалити</button>
         </form>
-    @endauth
+    @endcan
 @endsection
