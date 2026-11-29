@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Models\Movie;
 use App\Models\User;
 
 class CabinetController extends Controller
@@ -15,6 +16,16 @@ class CabinetController extends Controller
             return view('cabinet.admin', [
                 'total' => Blog::count(),
                 'authors' => User::role('author')->count(),
+                'movies' => Movie::count(),
+            ]);
+        }
+
+        if ($user->hasRole('film-editor')) {
+            return view('cabinet.film-editor', [
+                'movies' => Movie::query()
+                    ->where('user_id', $user->id)
+                    ->latest()
+                    ->paginate(10),
             ]);
         }
 

@@ -47,6 +47,7 @@
     <label for="release_date">Дата виходу</label>
     <input id="release_date" name="release_date" type="date"
            value="{{ old('release_date', isset($movie) ? $movie->release_date?->toDateString() : '') }}"
+           @readonly(isset($movie) && auth()->user()->cannot('reschedule', $movie))
            @required(!isset($movie) || $movie->release_date !== null)>
     @if (isset($movie) && $movie->release_date === null)
         <p>Збережений рік виходу — {{ $movie->release_year }}. Якщо точна дата невідома, поле можна залишити порожнім.</p>

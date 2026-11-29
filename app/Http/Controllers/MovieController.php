@@ -9,6 +9,8 @@ use App\Models\Actor;
 use App\Queries\MovieFilter;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class MovieController extends Controller
 {
@@ -85,8 +87,13 @@ class MovieController extends Controller
     public function store(MovieRequest $request)
     {
         $data = $request->validated();
-        $movie = Movie::create(Arr::except($data, ['actors']));
-        $movie->actors()->sync($data['actors'] ?? []);
+
+        DB::transaction(function () use ($data, $request) {
+            $movie = new Movie(Arr::except($data, ['actors']));
+            $movie->user_id = $request->user()->id;
+            $movie->save();
+            $movie->actors()->sync($data['actors'] ?? []);
+        });
 
         return redirect()->route('movies.index')
             ->with('success', 'Фільм додано.');
@@ -130,6 +137,11 @@ class MovieController extends Controller
     public function update(MovieRequest $request, Movie $movie)
     {
         $data = $request->validated();
+
+        if (($data['release_date'] ?? null) !== $movie->release_date?->toDateString()) {
+            Gate::authorize('reschedule', $movie);
+        }
+
         $movie->update(Arr::except($data, ['actors']));
         $movie->actors()->sync($data['actors'] ?? []);
 

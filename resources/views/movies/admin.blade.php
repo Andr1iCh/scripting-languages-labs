@@ -69,7 +69,13 @@
                             <td>{{ $movie->release_year }}</td>
                             <td>{{ $movie->actors->pluck('name')->implode(', ') ?: '—' }}</td>
                             <td>{{ $movie->actors_count }}</td>
-                            <td><a href="{{ route('movies.edit', $movie) }}">Редагувати</a></td>
+                            <td>
+                                @can('update', $movie)
+                                    <a href="{{ route('movies.edit', $movie) }}">Редагувати</a>
+                                @else
+                                    —
+                                @endcan
+                            </td>
                         </tr>
                     @empty
                         <tr><td colspan="6">Фільмів не знайдено.</td></tr>

@@ -18,7 +18,10 @@ class Movie extends Model
         'description',
     ];
 
-    protected $casts = ['release_date' => 'date'];
+    protected $casts = [
+        'release_date' => 'date',
+        'user_id' => 'integer',
+    ];
 
     public function actors(): BelongsToMany
     {

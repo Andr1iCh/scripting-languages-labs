@@ -195,20 +195,34 @@
     <a href="{{ route('site.about') }}">Про застосунок</a>
     <div class="nav-right">
         @auth
-            <details>
-                <summary>Керування</summary>
-                <div class="site-submenu">
-                    <a href="{{ route('movies.admin') }}">Керування фільмами</a>
-                    <a href="{{ route('blog.admin') }}">Керування блогом</a>
-                    <a href="{{ route('filters.index') }}">Мітки блогу</a>
-                    <a href="{{ route('users.index') }}">Користувачі</a>
-                    <a href="{{ route('stats.pages') }}">Статистика</a>
-                </div>
-            </details>
+            @php
+                $canManageMovies = auth()->user()->can('viewAny', App\Models\Movie::class);
+                $canManageBlog = auth()->user()->hasAnyRole(['author', 'admin']);
+            @endphp
+            @if ($canManageMovies || $canManageBlog)
+                <details>
+                    <summary>Керування</summary>
+                    <div class="site-submenu">
+                        @if ($canManageMovies)
+                            <a href="{{ route('movies.admin') }}">Керування фільмами</a>
+                        @endif
+                        @if ($canManageBlog)
+                            <a href="{{ route('blog.admin') }}">Керування блогом</a>
+                        @endif
+                        @role('admin')
+                            <a href="{{ route('filters.index') }}">Мітки блогу</a>
+                            <a href="{{ route('users.index') }}">Користувачі</a>
+                            <a href="{{ route('stats.pages') }}">Статистика</a>
+                        @endrole
+                    </div>
+                </details>
+            @endif
             <details>
                 <summary>Обліковий запис</summary>
                 <div class="site-submenu">
-                    <a href="{{ route('cabinet') }}">Особистий кабінет</a>
+                    @hasanyrole('film-editor|author|admin')
+                        <a href="{{ route('cabinet') }}">Особистий кабінет</a>
+                    @endhasanyrole
                     <a href="{{ route('profile.edit') }}">Мій профіль</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

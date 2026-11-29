@@ -27,7 +27,7 @@
             @endforelse
         </ul>
 
-        @auth
+        @can('update', $movie)
             @if ($lang !== 'uk')
                 <p><a href="{{ route('movies.translations.edit', [$movie, $lang]) }}">
                     {{ $translation ? 'Редагувати переклад' : 'Додати переклад' }} ({{ $lang }})
@@ -35,13 +35,15 @@
             @endif
 
             <p><a class="movie-button" href="{{ route('movies.edit', $movie) }}">Редагувати</a></p>
+        @endcan
 
+        @can('delete', $movie)
             <form method="POST" action="{{ route('movies.destroy', $movie) }}">
                 @csrf
                 @method('DELETE')
                 <button class="movie-button movie-delete" type="submit">Видалити фільм</button>
             </form>
-        @endauth
+        @endcan
 
         <p><a href="{{ route('movies.index', ['lang' => $lang]) }}">Повернутися до списку</a></p>
     </div>
