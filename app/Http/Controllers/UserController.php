@@ -8,7 +8,10 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::query()->orderBy('name')->paginate(15);
+        $users = User::query()
+            ->with('roles')
+            ->orderBy('name')
+            ->paginate(15);
 
         return view('users.index', compact('users'));
     }

@@ -48,11 +48,13 @@
 @endpush
 @section('content')
     <h1>Адміністрування блогу</h1>
-    <p>
-        <a href="{{ route('blog.create') }}">
-            Додати запис
-        </a>
-    </p>
+    @can('create', App\Models\Blog::class)
+        <p>
+            <a href="{{ route('blog.create') }}">
+                Додати запис
+            </a>
+        </p>
+    @endcan
     <form class="blog-admin-filters" method="GET" action="{{ route('blog.admin') }}">
         <label for="title">
             Заголовок
@@ -174,15 +176,19 @@
                     {{ $blog->dt_created->format('d.m.Y') }}
                 </td>
                 <td>
-                    <a href="{{ route('blog.edit', $blog) }}">
-                        Редагувати
-                    </a>
-                    <form method="POST"
-                          action="{{ route('blog.destroy', $blog) }}">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Видалити</button>
-                    </form>
+                    @can('update', $blog)
+                        <a href="{{ route('blog.edit', $blog) }}">
+                            Редагувати
+                        </a>
+                    @endcan
+                    @can('delete', $blog)
+                        <form method="POST"
+                              action="{{ route('blog.destroy', $blog) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Видалити</button>
+                        </form>
+                    @endcan
                 </td>
             </tr>
         @empty

@@ -11,6 +11,19 @@
     color: #f3b8ca;
 }
 
+.movie-directory .movie-text-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.movie-directory .movie-text-link:hover {
+    color: #fff;
+}
+
+.movie-directory .cabinet-action {
+    margin-top: 16px;
+}
+
 .movie-directory .movie-table-wrapper {
     overflow-x: auto;
 }

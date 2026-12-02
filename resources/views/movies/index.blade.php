@@ -17,9 +17,9 @@
             <p class="movie-success" role="status">{{ session('success') }}</p>
         @endif
 
-        @auth
+        @can('create', App\Models\Movie::class)
             <p><a class="movie-button" href="{{ route('movies.create') }}">Додати фільм</a></p>
-        @endauth
+        @endcan
 
         <form class="movie-filter" method="GET" action="{{ route($listRoute) }}">
             @include('movies._language')
@@ -46,9 +46,9 @@
                         <th>Жанр</th>
                         <th>Вихід</th>
                         <th>Тривалість</th>
-                        @auth
+                        @can('viewAny', App\Models\Movie::class)
                             <th>Дії</th>
-                        @endauth
+                        @endcan
                     </tr>
                 </thead>
                 <tbody>
@@ -64,13 +64,19 @@
                             <td>{{ $movie->genre }}</td>
                             <td>{{ $movie->release_date?->format('d.m.Y') ?? $movie->release_year }}</td>
                             <td>{{ $movie->duration }} хв</td>
-                            @auth
-                                <td><a href="{{ route('movies.edit', $movie) }}">Редагувати</a></td>
-                            @endauth
+                            @can('viewAny', App\Models\Movie::class)
+                                <td>
+                                    @can('update', $movie)
+                                        <a href="{{ route('movies.edit', $movie) }}">Редагувати</a>
+                                    @else
+                                        —
+                                    @endcan
+                                </td>
+                            @endcan
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ auth()->check() ? 7 : 6 }}">Фільмів не знайдено.</td>
+                            <td colspan="{{ auth()->user()?->can('viewAny', App\Models\Movie::class) ? 7 : 6 }}">Фільмів не знайдено.</td>
                         </tr>
                     @endforelse
                 </tbody>
